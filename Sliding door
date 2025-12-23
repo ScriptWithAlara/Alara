@@ -1,0 +1,39 @@
+-- Create a part door named Door, a part button named Button and regroup them as a Model named SlidingDoor
+-- Add a ClickDetector in Button
+-- Make sure to create a Script (not a local one) and place it on ServerScriptService
+local ts = game:GetService("TweenService")
+local doorModel = workspace.SlidingDoor
+local door = doorModel.Door
+local DefaultCFrame = door.CFrame
+local open = false
+local inProgress = false
+local tweenInfo = TweenInfo.new(3, Enum.EasingStyle.Linear, Enum.EasingDirection.Out)
+local function DoorToggle()
+	
+	if inProgress == false then
+		inProgress = true
+		
+		local propertyTable, propertyTable2
+		
+		if open then
+			propertyTable2 = {Color = Color3.new(.7,0,0)}
+			propertyTable = {CFrame = DefaultCFrame}
+		else
+			propertyTable2 = {Color = Color3.new(0,0,.7)}
+			propertyTable = {CFrame = DefaultCFrame*CFrame.new(0,9,0)}
+		end
+		
+		ts:Create(doorModel.Button, tweenInfo, propertyTable2):Play()
+		local tween = ts:Create(door, tweenInfo, propertyTable)
+		tween:Play()
+		
+		tween.Completed:Wait()
+		open = not open
+		inProgress = false
+	end
+	
+end
+
+doorModel.Button.ClickDetector.MouseClick:Connect(DoorToggle)
+-- This script is gonna open a door (sliding from the bottom to the top) by a click on the button created (that will be red whenever the door is close and change to blue when the door is open) 
+-- WARNING : My scripts are NOT made by AI!!!!
